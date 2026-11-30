@@ -1,0 +1,22 @@
+/* Estilos propios del proyecto Santa Cruz */
+:root {
+    color-scheme: light;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}

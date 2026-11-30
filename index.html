@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Cruz de la Sierra - Tierra de Progreso y Tradición</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        scz: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d', // Verde bandera tradicional
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-scz-700 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Barra de Navegación (Verde, Blanco y Verde) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b-4 border-scz-700">
+        <!-- Franja superior verde simbólica -->
+        <div class="h-1.5 w-full bg-scz-700"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Título -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-scz-700 flex flex-col overflow-hidden shadow-md border border-scz-800 group-hover:scale-105 transition-transform">
+                        <div class="h-1/3 bg-scz-700"></div>
+                        <div class="h-1/3 bg-white"></div>
+                        <div class="h-1/3 bg-scz-700"></div>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl sm:text-2xl text-scz-800 tracking-tight block leading-none">Santa Cruz</span>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-scz-600">De la Sierra</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#historia" class="text-sm font-semibold text-slate-700 hover:text-scz-700 transition-colors">Reseña Histórica</a>
+                    <a href="#gastronomia" class="text-sm font-semibold text-slate-700 hover:text-scz-700 transition-colors">Comidas Típicas</a>
+                    <a href="#turismo" class="text-sm font-semibold text-slate-700 hover:text-scz-700 transition-colors">Lugares Emblemáticos</a>
+                    <a href="#curiosidades-seccion" class="px-4 py-2 rounded-full bg-scz-700 text-white text-sm font-semibold hover:bg-scz-800 transition-all shadow-sm">
+                        Curiosidades
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-scz-800 hover:bg-scz-50 focus:outline-none" aria-label="Abrir menú">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#historia" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-scz-50 hover:text-scz-700">Reseña Histórica</a>
+            <a href="#gastronomia" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-scz-50 hover:text-scz-700">Comidas Típicas</a>
+            <a href="#turismo" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-scz-50 hover:text-scz-700">Lugares Emblemáticos</a>
+            <a href="#curiosidades-seccion" class="block px-3 py-2.5 rounded-lg text-base font-semibold bg-scz-700 text-white text-center mt-2">Ver Curiosidades</a>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero con fondo real de la Plaza 24 de Septiembre) -->
+    <section class="relative text-white overflow-hidden bg-scz-900">
+        <!-- Imagen de fondo de la Plaza 24 de Septiembre y Catedral Metropolitana -->
+        <div class="absolute inset-0">
+            <img 
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_24_de_Septiembre,_Santa_Cruz_de_la_Sierra.jpg?width=1600" 
+                onerror="this.onerror=null; this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_Bas%C3%ADlica_Menor_de_San_Lorenzo,_Santa_Cruz_de_la_Sierra.jpg?width=1600';"
+                alt="Plaza 24 de Septiembre y Catedral de Santa Cruz de la Sierra" 
+                class="w-full h-full object-cover object-center scale-105"
+            >
+            <!-- Capa de degradado verde oscuro para asegurar contraste y legibilidad -->
+            <div class="absolute inset-0 bg-gradient-to-r from-scz-900/90 via-scz-900/75 to-scz-800/60"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-3/5 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-scz-100 text-xs sm:text-sm font-semibold tracking-wide uppercase shadow-sm">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-scz-300"></i>
+                    <span>Plaza 24 de Septiembre • Corazón de Santa Cruz</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-md">
+                    Descubre la magia de <span class="text-scz-200 underline decoration-white/50 underline-offset-8">Santa Cruz</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-white/95 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed drop-shadow">
+                    Conocida como la <strong class="font-bold text-scz-200">Ciudad de los Anillos</strong>, el motor económico de Bolivia donde la naturaleza tropical, los tajibos en flor y la calidez de su gente cautivan a cada visitante.
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#curiosidades-seccion" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-scz-800 font-bold text-base shadow-xl hover:bg-scz-50 hover:scale-105 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-scz-700"></i>
+                        <span>Explorar Curiosidades</span>
+                    </a>
+                    <a href="#historia" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-scz-800/80 backdrop-blur-sm border border-white/40 text-white font-semibold text-base hover:bg-scz-800 transition-all text-center shadow-lg">
+                        Conocer su Historia
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Visual Representativa (Bandera y Escudo simbólico) -->
+            <div class="lg:w-2/5 w-full max-w-md">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl text-slate-800 border-4 border-white/80 transform hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-scz-700 bg-scz-50 px-3 py-1 rounded-full">Identidad Cruceña</span>
+                        <span class="text-xs font-medium text-slate-400">Est. 1561</span>
+                    </div>
+                    <!-- Representación gráfica de la Bandera Cruceña -->
+                    <div class="w-full h-36 rounded-2xl overflow-hidden shadow-inner border border-slate-200 flex flex-col mb-5">
+                        <div class="h-1/3 bg-scz-700 flex items-center justify-center">
+                            <span class="text-[10px] uppercase tracking-widest text-white/90 font-semibold">Riqueza Vegetal</span>
+                        </div>
+                        <div class="h-1/3 bg-white flex items-center justify-center">
+                            <span class="text-[11px] uppercase tracking-widest text-scz-800 font-bold">Pureza e Hidalguía</span>
+                        </div>
+                        <div class="h-1/3 bg-scz-700 flex items-center justify-center">
+                            <span class="text-[10px] uppercase tracking-widest text-white/90 font-semibold">Esperanza y Naturaleza</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">Ley del 24 de Julio de 1864</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Creada durante la prefectura del Dr. Tristán Roca Suárez, la bandera verde, blanco y verde simboliza la exuberante selva oriental y la nobleza del pueblo cruceño.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow">
+
+        <!-- 1. SECCIÓN: RESEÑA HISTÓRICA -->
+        <section id="historia" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-scz-700 font-bold tracking-wider uppercase text-sm">Nuestros Orígenes</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Reseña Histórica de Santa Cruz</h2>
+                    <div class="w-24 h-1.5 bg-scz-700 mx-auto rounded-full"></div>
+                    <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                        Una historia de valentía, traslados estratégicos y crecimiento constante desde la época colonial hasta convertirse en una metrópoli moderna.
+                    </p>
+                </div>
+
+                <!-- Línea de tiempo histórica -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Etapa 1 -->
+                    <div class="bg-scz-50/60 rounded-2xl p-8 border border-scz-100 hover:shadow-lg transition-shadow relative">
+                        <div class="w-12 h-12 rounded-xl bg-scz-700 text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+                            1561
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Fundación en la Chiquitania</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            El <strong>26 de febrero de 1561</strong>, el capitán español <strong>Ñuflo de Chaves</strong> fundó Santa Cruz de la Sierra a orillas del arroyo Sutó, en las serranías de Chiquitos (actual San José de Chiquitos), bautizándola así en honor a su tierra natal en Extremadura, España.
+                        </p>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div class="bg-scz-50/60 rounded-2xl p-8 border border-scz-100 hover:shadow-lg transition-shadow relative">
+                        <div class="w-12 h-12 rounded-xl bg-scz-700 text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+                            1592
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Traslados y Asentamiento Definitivo</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Debido a conflictos con pueblos originarios y buscando mejores tierras, la ciudad fue trasladada primero a Cotoca y posteriormente se fusionó con San Lorenzo el Real de la Frontera, asentándose definitivamente junto al <strong>río Piraí</strong> a finales del siglo XVI.
+                        </p>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="bg-scz-50/60 rounded-2xl p-8 border border-scz-100 hover:shadow-lg transition-shadow relative">
+                        <div class="w-12 h-12 rounded-xl bg-scz-700 text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+                            S. XX
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Despegue Urbano y Económico</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            A partir de la década de 1950, con la integración carretera hacia el occidente, las regalías petroleras y el desarrollo agroindustrial, Santa Cruz implementó el revolucionario <strong>Plan Techint</strong>, diseñando su icónica estructura de anillos concéntricos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SECCIÓN: BOTÓN DE CURIOSIDADES (Requisito Principal Interactivo) -->
+        <section id="curiosidades-seccion" class="py-20 bg-scz-50 border-y border-scz-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center justify-center p-3 bg-white rounded-2xl shadow-sm border border-scz-100 mb-4">
+                    <i data-lucide="lightbulb" class="w-8 h-8 text-scz-700"></i>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+                    ¿Sabías estos datos sobre Santa Cruz?
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                    Haz clic en el botón de abajo para desplegar la lista con las curiosidades más emblemáticas de nuestra tierra.
+                </p>
+
+                <!-- BOTÓN DE CURIOSIDADES -->
+                <button 
+                    id="btn-curiosidades" 
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="lista-curiosidades"
+                    class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-scz-700 hover:bg-scz-800 active:scale-95 text-white font-bold text-lg shadow-xl shadow-scz-700/25 transition-all cursor-pointer focus:outline-none focus:ring-4 focus:ring-scz-300"
+                >
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    <span id="btn-curiosidades-texto">CURIOSIDADES DE SANTA CRUZ</span>
+                    <i id="btn-curiosidades-icono" data-lucide="chevron-down" class="w-6 h-6 transition-transform duration-300"></i>
+                </button>
+
+                <!-- LISTA DESPLEGABLE DE CURIOSIDADES -->
+                <div id="lista-curiosidades" class="hidden mt-10 text-left bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-scz-700 transition-all">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <h3 class="font-serif text-2xl font-bold text-scz-800 flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-6 h-6 text-scz-700"></i>
+                            Lista de Curiosidades Cruceñas
+                        </h3>
+                        <span class="text-xs font-bold uppercase bg-scz-100 text-scz-800 px-3 py-1 rounded-full">4 Datos Clave</span>
+                    </div>
+
+                    <ul class="space-y-6">
+                        <!-- Ítem 1: Ciudad de los anillos -->
+                        <li class="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-4 rounded-2xl bg-scz-50/70 border border-scz-100 hover:border-scz-300 transition-colors">
+                            <div class="w-full sm:w-36 h-32 rounded-xl overflow-hidden shrink-0 shadow-sm border border-scz-200 bg-scz-100">
+                                <img 
+                                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Santa_Cruz_de_la_Sierra_-_Avenida_Monse%C3%B1or_Rivero.jpg?width=600" 
+                                    onerror="this.onerror=null; this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Cristo_Redentor,_Santa_Cruz_de_la_Sierra.jpg?width=600';"
+                                    alt="Avenidas y anillos de Santa Cruz de la Sierra" 
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                >
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2.5 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-scz-700 text-white flex items-center justify-center shrink-0 text-sm font-bold">1</span>
+                                    <h4 class="text-lg font-bold text-scz-900">Ciudad de los anillos</h4>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Su diseño urbano está organizado en avenidas circulares llamadas anillos, conectados por avenidas radiales que parten desde el casco viejo (Plaza 24 de Septiembre).
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Ítem 2: Fundación -->
+                        <li class="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-4 rounded-2xl bg-scz-50/70 border border-scz-100 hover:border-scz-300 transition-colors">
+                            <div class="w-full sm:w-36 h-32 rounded-xl overflow-hidden shrink-0 shadow-sm border border-scz-200 bg-scz-100">
+                                <img 
+                                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Monumento_a_%C3%91uflo_de_Chaves,_Santa_Cruz_de_la_Sierra.jpg?width=600" 
+                                    onerror="this.onerror=null; this.src='https://commons.wikimedia.org/wiki/Special:FilePath/San_Jos%C3%A9_-_Santa_Cruz,_Bolivia.jpg?width=600';"
+                                    alt="Monumento al fundador Ñuflo de Chaves" 
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                >
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2.5 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-scz-700 text-white flex items-center justify-center shrink-0 text-sm font-bold">2</span>
+                                    <h4 class="text-lg font-bold text-scz-900">Fundación</h4>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Fue fundada el 26 de febrero de 1561 por el capitán español Ñuflo de Chaves, en las serranías de Chiquitos, cerca del actual San José de Chiquitos.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Ítem 3: Bandera Cruceña -->
+                        <li class="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-4 rounded-2xl bg-scz-50/70 border border-scz-100 hover:border-scz-300 transition-colors">
+                            <div class="w-full sm:w-36 h-32 rounded-xl overflow-hidden shrink-0 shadow-sm border border-scz-200 bg-scz-100">
+                                <img 
+                                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Santa_Cruz.svg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/15803d/ffffff?text=Bandera+Cruce%C3%B1a';"
+                                    alt="Bandera oficial de Santa Cruz verde, blanco y verde" 
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                >
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2.5 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-scz-700 text-white flex items-center justify-center shrink-0 text-sm font-bold">3</span>
+                                    <h4 class="text-lg font-bold text-scz-900">Bandera Cruceña</h4>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Sus franjas verde, blanco y verde representan la vegetación de las llanuras y selvas orientales, y la pureza e hidalguía de su gente.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Ítem 4: El tajibo -->
+                        <li class="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-4 rounded-2xl bg-scz-50/70 border border-scz-100 hover:border-scz-300 transition-colors">
+                            <div class="w-full sm:w-36 h-32 rounded-xl overflow-hidden shrink-0 shadow-sm border border-scz-200 bg-scz-100">
+                                <img 
+                                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Handroanthus_chrysanthus_flowers.jpg?width=600" 
+                                    onerror="this.onerror=null; this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Handroanthus_impetiginosus_flowers.jpg?width=600';"
+                                    alt="Árbol de Tajibo en flor amarilla y rosada" 
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                >
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2.5 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-scz-700 text-white flex items-center justify-center shrink-0 text-sm font-bold">4</span>
+                                    <h4 class="text-lg font-bold text-scz-900">El tajibo</h4>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Es el árbol emblemático que llena de flores amarillas, rosadas y blancas las calles y avenidas de la ciudad anunciando la llegada de la primavera.
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN: COMIDAS TÍPICAS DE SANTA CRUZ -->
+        <section id="gastronomia" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-scz-700 font-bold tracking-wider uppercase text-sm">Sabores del Oriente</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Comidas Típicas de Santa Cruz</h2>
+                    <div class="w-24 h-1.5 bg-scz-700 mx-auto rounded-full"></div>
+                    <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                        La gastronomía camba combina ingredientes tradicionales como el arroz, la yuca, el plátano maduro, el charque y el queso criollo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Plato 1: Majadito -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+                        <div class="h-52 overflow-hidden relative bg-scz-10">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Majadito.jpg?width=800" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/15803d/ffffff?text=Majadito+Camba';"
+                                alt="Majadito de charque con huevo y plátano maduro" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 right-3 bg-scz-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Plato Estrella</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Majadito (Batido o Tostado)</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Preparado a base de arroz cocido con urucú (achiote) y charque (carne deshidratada de res) desmenuzado. Se sirve acompañado de huevo frito, plátano maduro frito y ensalada.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Plato 2: Locro -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+                        <div class="h-52 overflow-hidden relative bg-scz-10">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Locro_de_Pollo.jpg?width=800" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/166534/ffffff?text=Locro+Carretero';"
+                                alt="Locro tradicional cruceño de gallina" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 right-3 bg-white text-scz-800 text-xs font-bold px-3 py-1 rounded-full shadow">Tradicional</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Locro de Gallina o Charque</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Sopa espesa y reconfortante elaborada con arroz, gallina criolla o charque, yuca, plátano verde, cebolla verde y un toque de colorante natural de urucú.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Plato 3: Sonso de Yuca -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+                        <div class="h-52 overflow-hidden relative bg-scz-10">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Sonso_de_yuca_boliviano.webp?width=800" 
+                                onerror="this.onerror=null; this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Sonso_de_yuca.jpg?width=800';"
+                                alt="Sonso de yuca con queso criollo" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 right-3 bg-scz-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Horneado / Brasa</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Sonso de Yuca</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Puré de yuca cocida mezclado generosamente con queso criollo rallado, mantequilla y sal, cocinado al horno o envuelto en tacuara a las brasas. Ideal para el café de la tarde.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Plato 4: Cuñapé y Horneaos -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col group">
+                        <div class="h-52 overflow-hidden relative bg-scz-10">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Cu%C3%B1ape.jpg?width=800" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/166534/ffffff?text=Cu%C3%B1ap%C3%A9+y+Horneaos';"
+                                alt="Cuñapés recién horneados" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 right-3 bg-white text-scz-800 text-xs font-bold px-3 py-1 rounded-full shadow">Merienda Camba</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Cuñapé y Rosca de Maíz</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Pequeños panecillos esponjosos por dentro y crocantes por fuera hechos de almidón de yuca y queso. Parte esencial de los "horneaos" típicos junto al pan de arroz.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN COMPLEMENTARIA: LUGARES EMBLEMÁTICOS Y CULTURA (Con imágenes reales) -->
+        <section id="turismo" class="py-20 bg-scz-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                    <div>
+                        <span class="text-scz-300 font-bold tracking-wider uppercase text-sm">Atractivos Imperdibles</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Lugares Emblemáticos y Cultura</h2>
+                    </div>
+                    <p class="text-scz-100 max-w-md text-sm sm:text-base">
+                        Más allá de su historia y comida, Santa Cruz destaca por su biodiversidad, sus misiones jesuíticas y sus tradiciones vivas como el Carnaval y el Día de la Tradición.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Lugar 1: Catedral y Plaza 24 de Septiembre -->
+                    <div class="bg-scz-800/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-scz-700 hover:border-scz-400 transition-all flex flex-col group shadow-lg">
+                        <div class="h-48 overflow-hidden relative">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_Bas%C3%ADlica_Menor_de_San_Lorenzo,_Santa_Cruz_de_la_Sierra.jpg?width=800" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/14532d/ffffff?text=Plaza+24+de+Septiembre';"
+                                alt="Basílica Menor de San Lorenzo en la Plaza 24 de Septiembre" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <div class="p-7 flex-grow">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-9 h-9 rounded-lg bg-white text-scz-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Plaza 24 de Septiembre</h3>
+                            </div>
+                            <p class="text-scz-100 text-sm leading-relaxed">
+                                El corazón histórico de la ciudad. Rodeada por la Basílica Menor de San Lorenzo (Catedral Metropolitana), la Casa de la Cultura y cafés tradicionales donde observar la vida cruceña.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Lugar 2: Parque Nacional Amboró -->
+                    <div class="bg-scz-800/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-scz-700 hover:border-scz-400 transition-all flex flex-col group shadow-lg">
+                        <div class="h-48 overflow-hidden relative">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Bolivia,_Ambor%C3%B3_National_Park,_2009.jpg?width=800" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/14532d/ffffff?text=Parque+Nacional+Ambor%C3%B3';"
+                                alt="Paisaje del Parque Nacional Amboró en Santa Cruz" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <div class="p-7 flex-grow">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-9 h-9 rounded-lg bg-white text-scz-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="trees" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Parque Nacional Amboró y Güembé</h3>
+                            </div>
+                            <p class="text-scz-100 text-sm leading-relaxed">
+                                Paraísos naturales a pocos minutos de la ciudad. El Biocentro Güembé alberga el mariposario más grande del mundo, mientras que el Amboró es uno de los parques con mayor biodiversidad del planeta.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Lugar 3: Misiones Jesuíticas y Samaipata -->
+                    <div class="bg-scz-800/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-scz-700 hover:border-scz-400 transition-all flex flex-col group shadow-lg">
+                        <div class="h-48 overflow-hidden relative">
+                            <img 
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/San_Jos%C3%A9_-_Santa_Cruz,_Bolivia.jpg?width=800" 
+                                onerror="this.onerror=null; this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Samaipata,_Bolivia_-_Aerial_view.jpg?width=800';"
+                                alt="Templo Misional de San José de Chiquitos en Santa Cruz" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <div class="p-7 flex-grow">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-9 h-9 rounded-lg bg-white text-scz-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="music" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Misiones Jesuíticas y Samaipata</h3>
+                            </div>
+                            <p class="text-scz-100 text-sm leading-relaxed">
+                                Patrimonios Culturales de la Humanidad por la UNESCO. Las iglesias barrocas de la Chiquitania y el Fuerte de Samaipata en los valles cruceños son joyas históricas únicas en Sudamérica.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA (Muestra nombre completo y teléfono) -->
+    <footer class="bg-white border-t-4 border-scz-700 text-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                
+                <!-- Información de Identidad de la Página -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-scz-700 flex flex-col overflow-hidden border border-scz-800">
+                        <div class="h-1/3 bg-scz-700"></div>
+                        <div class="h-1/3 bg-white"></div>
+                        <div class="h-1/3 bg-scz-700"></div>
+                    </div>
+                    <div>
+                        <p class="font-serif font-bold text-lg text-scz-900">Portal Cultural Santa Cruz de la Sierra</p>
+                        <p class="text-xs text-slate-500">Orgullo cruceño en colores verde y blanco</p>
+                    </div>
+                </div>
+
+                <!-- Datos del Autor / Contacto (Nombre completo y teléfono) -->
+                <div class="bg-scz-50 border border-scz-200 rounded-2xl px-6 py-4 text-center md:text-right shadow-sm">
+                    <p class="text-xs font-bold uppercase tracking-wider text-scz-700 mb-1">Información de Contacto del Autor</p>
+                    <p class="text-base font-bold text-slate-900 flex items-center justify-center md:justify-end gap-2">
+                        <i data-lucide="user" class="w-4 h-4 text-scz-700"></i>
+                        <span>Nombre Completo: Juan Carlos Mamani Quispe</span>
+                    </p>
+                    <p class="text-sm font-semibold text-slate-700 flex items-center justify-center md:justify-end gap-2 mt-1">
+                        <i data-lucide="phone" class="w-4 h-4 text-scz-700"></i>
+                        <span>Teléfono: +591 750-12345</span>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Franja final -->
+            <div class="mt-8 pt-6 border-t border-slate-100 text-center text-xs text-slate-500">
+                &copy; 2026 Santa Cruz de la Sierra, Bolivia. Todos los derechos reservados.
+            </div>
+        </div>
+        <!-- Franja inferior verde de cierre -->
+        <div class="h-2 w-full bg-scz-700"></div>
+    </footer>
+
+    <!-- Scripts de Interactividad -->
+        <script src="script.js" defer></script>
+</body>
+</html>
